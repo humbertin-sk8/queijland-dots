@@ -1,0 +1,78 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 20,
+    "width":  0, 
+    "spacing": 4,
+
+    // Choose the order of the modules
+    
+    "modules-left": [
+        "hyprland/window"
+    ],
+    
+    "modules-center": [
+        "clock"
+    ],
+    
+    "modules-right": [
+        "tray",
+        "network",
+        "custom/power"
+    ],
+    
+    "hyprland/workspaces": {
+	    "format": "{windows}",
+	    "format-window-separator": " ",
+	    "window-rewrite-default": "",
+	    
+        "window-rewrite": {
+		"title<.*youtube.*>": " ",
+		"class<firefox>": " ",
+		"class<firefox> title<.*github.*>": " ",
+		"kitty": "",
+		"code": "󰨞",
+		"title<.* - (.*) - VSCodium>": " ",
+        "class<org.gnome.Nautilus>": " "
+	    }
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+        "format-linked": "{ifname} (No IP) 󰊗",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+
+    "custom/power": {
+        "format" : "⏻ ",
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "$HOME/.config/waybar/power_menu.xml",
+		"menu-actions": {
+			"shutdown": "shutdown now",
+			"reboot": "reboot",
+			"suspend": "systemctl suspend",
+			"logout": "hyprctl dispatch hl.dsp.exit()"
+		}
+    }
+}

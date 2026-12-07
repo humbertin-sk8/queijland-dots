@@ -1,0 +1,36 @@
+* {
+    min-height: 0;
+    font-family: GoogleSansCode Nerd Font;
+    font-size: 11px;
+}
+
+window#waybar {
+    background: #00000000;
+}
+
+#clock,
+#network,
+#custom-power,
+#tray,
+#idle_inhibitor,
+#window {
+    margin: 0px 0px;
+    padding: 4px 4px 2px 4px;
+
+    border-radius: 4;
+
+    color: #ffffff;
+    text-shadow: 0px -1px 4px #000000FF;
+}
+
+#clock:hover,
+#network:hover,
+#tray:hover,
+#idle_inhibitor:hover,
+#window:hover {
+    background-color: #8000FF80;
+}
+
+#custom-power:hover {
+    color: #8000FF;
+}
